@@ -9,8 +9,7 @@ const Publisher = sequelize.define('Publisher', {
         validate: {
             notEmpty: true
         }
-    },
-    address: {}
+    }
 }, {
     tableName: 'publishers',
 })

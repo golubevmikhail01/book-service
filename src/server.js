@@ -4,6 +4,7 @@ import authorRoutes from "./routes/author.routes.js";
 import publisherRoutes from "./routes/publisher.routes.js";
 import errorHandler from "./middlewares/error.middleware.js";
 import {dbConnection} from "./configuration/database.js";
+import {syncModels} from "./models/index.js";
 
 const app = express();
 
@@ -19,8 +20,10 @@ app.use((req, res) =>
 
 async function startServer() {
     await dbConnection();
-    app.listen(process.env.PORT || 8080, () =>
-        console.log(`Server is running on port ${proces.env.PORT = 8080}. Press Ctrl+C to stop.`));
+    await syncModels();
+    const port = process.env.PORT || 8080;
+    app.listen(port, () =>
+        console.log(`Server is running on port ${port}. Press Ctrl+C to stop.`));
 }
 
 startServer();
