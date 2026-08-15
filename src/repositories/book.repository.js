@@ -1,8 +1,5 @@
-import express from 'express';
+import {Book} from '../models/index.js';
 
-const app = express();
+export const addBook = async (book, options = {}) => Book.create(book, options);
 
-app.use(express.json());
-
-app.use((req, res) =>
-    res.status(404).type('text/plain; charset=utf-8').send('Not Found'));
+export const findBookById = async (id, options = {}) => await Book.findByPk(id, options);
